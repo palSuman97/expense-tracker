@@ -1,0 +1,277 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `spring-boot-starter-validation` to `pom.xml` and update `application.yaml` with JPA `ddl-auto: update`, `open-in-view: false`, and the enabled H2 console. _Requirements: 5.1, 5.2, 6.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797582929
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797589767
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797645886
+      }
+    ],
+    "1.2 Create the `Expense` JPA entity (`model/Expense.java`) with `id`, `title`, `amount` (`BigDecimal`, precision 12 scale 2), `category`, and `date` (`LocalDate`), all non-null except id. _Requirements: 5.1_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797583296
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797589930
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797646071
+      }
+    ],
+    "1.3 Create DTO records in the `dto` package: `CreateExpenseRequest` (validated with `@NotBlank`, `@NotNull`, `@DecimalMin(\"0.01\")`) and `ExpenseDto` (id, title, amount, category, date). _Requirements: 1.1, 1.2, 6.1_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797583528
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797596664
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797646259
+      }
+    ],
+    "1.4 Create `ExpenseRepository` extending `JpaRepository<Expense, Long>` with `findByCategoryIgnoreCase(String category)`. _Requirements: 3.3, 6.1_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797583728
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797590061
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797646416
+      }
+    ],
+    "2.1 Create `ExpenseService` with constructor injection (`private final` repository): `create(CreateExpenseRequest)` that maps to entity, enforces positive amount, saves, and returns `ExpenseDto`; `findAll()`; and `findByCategory(String)`, all mapping entities to DTO records. _Requirements: 1.1, 1.2, 2.2, 3.3, 6.1, 6.2_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797583862
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797650720
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797673982
+      }
+    ],
+    "3.1 Create `ExpenseController` (`@RestController`, `/api/expenses`) with constructor injection: `POST /api/expenses` returning 201 + `ExpenseDto`, and `GET /api/expenses` (optional `?category=`) returning 200 + list of `ExpenseDto`. _Requirements: 1.1, 2.2, 3.3, 6.1, 6.2_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797583976
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797677323
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797717660
+      }
+    ],
+    "3.2 Create a `@RestControllerAdvice` exception handler that returns HTTP 400 with a JSON error body for `MethodArgumentNotValidException` and invalid-amount service rejections. _Requirements: 1.2_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584083
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797677565
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797717859
+      }
+    ],
+    "4.1 Write MockMvc integration tests for `POST /api/expenses`: valid request -> 201 with echoed fields and id; missing title, negative/zero amount, missing date -> 400 and expense not persisted. _Requirements: 1.1, 1.2_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584194
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797726170
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799014172
+      }
+    ],
+    "4.2 Write MockMvc integration tests for `GET /api/expenses` (all rows) and `GET /api/expenses?category=Food` (only matching rows, empty list for unknown category). _Requirements: 2.2, 3.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584320
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797726317
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799014414
+      }
+    ],
+    "4.3 Write service unit tests (Mockito) for entity/DTO mapping, the positive-amount check, and filter delegation to the repository. _Requirements: 1.2, 6.1_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584485
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797726470
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799014646
+      }
+    ],
+    "5.1 Create `src/main/resources/static/index.html` with Tailwind via CDN: header, total-spent summary card, expense form (title, amount, category with datalist, date defaulting to today), category filter select, and expense table with Title/Amount/Category/Date columns. _Requirements: 2.1, 6.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584594
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799020027
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799066493
+      }
+    ],
+    "5.2 Add vanilla JS to `index.html`: fetch and render all expenses on load, handle the empty state (\"No expenses yet.\"), and refresh the current view after a successful create without page reload; show inline errors on 400/fetch failure. _Requirements: 1.3, 2.1, 2.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584736
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799070916
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799114259
+      }
+    ],
+    "5.3 Wire the category filter: populate options from distinct loaded categories plus \"All\"; selecting a category fetches `?category=`, \"All\" fetches everything. _Requirements: 3.1, 3.2_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584846
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799119336
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799183585
+      }
+    ],
+    "5.4 Compute and display the total spent as the sum of the currently displayed expenses, updating after every render and reset to 0 for an empty view. _Requirements: 4.1, 4.2, 4.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797584966
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799187418
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799224154
+      }
+    ],
+    "6.1 Run the full build (`mvnw test`) and fix any failures. _Requirements: 1.1, 1.2, 2.2, 3.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797585084
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799230631
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799305250
+      }
+    ],
+    "6.2 Start the application and manually smoke test the UI: add an expense (appears without reload), filter by category and \"All\", verify total updates per view, and verify the empty state with a clean database. _Requirements: 1.3, 2.1, 2.3, 3.1, 3.2, 4.1, 4.2, 4.3_": [
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796797585196
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799311651
+      },
+      {
+        "executionId": "8f7abe4b-03f0-450d-b255-af7ceec493a5",
+        "chatSessionId": "sess_ce925d61-ad2a-42aa-bbb2-fabba5384e42",
+        "timestamp": 1796799873014
+      }
+    ]
+  }
+}

@@ -1,3 +1,10 @@
 spring:
   application:
     name: expense-tracker
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
