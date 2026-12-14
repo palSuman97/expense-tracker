@@ -28,6 +28,23 @@
       </p>
     </section>
 
+    <!-- Smart Quick Add bar -->
+    <section class="bg-white rounded-lg shadow p-6" aria-label="Smart Quick Add">
+      <h2 class="text-lg font-semibold mb-1">Smart Quick Add</h2>
+      <p class="text-sm text-gray-500 mb-3">Describe an expense in plain English and let AI fill in the details.</p>
+      <div class="flex gap-3 items-stretch">
+        <input type="text" id="quick-add-input"
+               placeholder="e.g. Paid 450 for Zomato dinner yesterday"
+               class="flex-1 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+               aria-label="Natural-language expense description">
+        <button id="quick-add-btn" type="button"
+                class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold px-5 py-2 rounded whitespace-nowrap">
+          Add ✨
+        </button>
+      </div>
+      <p id="quick-add-status" class="mt-2 text-sm hidden" aria-live="polite"></p>
+    </section>
+
     <!-- Expense form -->
     <section class="bg-white rounded-lg shadow p-6" aria-label="Add expense form">
       <h2 class="text-lg font-semibold mb-4">Add Expense</h2>
@@ -371,6 +388,89 @@
       this.name = 'ValidationError';
     }
     ValidationError.prototype = Object.create(Error.prototype);
+
+    // ── Smart Quick Add ───────────────────────────────────────────────────────
+
+    const quickAddInput = document.getElementById('quick-add-input');
+    const quickAddBtn   = document.getElementById('quick-add-btn');
+    const quickAddStatus = document.getElementById('quick-add-status');
+
+    function setQuickAddStatus(message, isError) {
+      quickAddStatus.textContent = message;
+      quickAddStatus.classList.remove('hidden', 'text-red-600', 'text-green-600');
+      quickAddStatus.classList.add(isError ? 'text-red-600' : 'text-green-600');
+    }
+
+    function clearQuickAddStatus() {
+      quickAddStatus.textContent = '';
+      quickAddStatus.classList.add('hidden');
+    }
+
+    function setQuickAddBusy(busy) {
+      quickAddBtn.disabled = busy;
+      quickAddBtn.textContent = busy ? 'Parsing…' : 'Add ✨';
+    }
+
+    quickAddBtn.addEventListener('click', function () {
+      const text = quickAddInput.value.trim();
+      if (!text) {
+        setQuickAddStatus('Please enter an expense description.', true);
+        return;
+      }
+
+      clearQuickAddStatus();
+      hideError();
+      setQuickAddBusy(true);
+
+      fetch('/api/expenses/quick-add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text })
+      })
+        .then(function (response) {
+          if (response.status === 201) {
+            return response.json().then(function (expense) {
+              quickAddInput.value = '';
+              setQuickAddStatus(
+                '✓ Added "' + expense.title + '" — ' +
+                expense.category + ' · ' + Number(expense.amount).toFixed(2) + ' on ' + expense.date,
+                false
+              );
+              return loadView();
+            });
+          }
+          if (response.status === 400) {
+            return response.json().catch(function () {
+              throw new Error('The AI could not understand that description. Try adding an amount and date.');
+            }).then(function (body) {
+              const errors = Array.isArray(body && body.errors) ? body.errors : [];
+              const msg = errors.length
+                ? errors.map(function (e) { return typeof e === 'string' ? e : (e.message || JSON.stringify(e)); }).join(' ')
+                : 'The AI could not understand that description. Try adding an amount and date.';
+              throw new Error(msg);
+            });
+          }
+          throw new Error('Quick add failed (HTTP ' + response.status + '). Please try again.');
+        })
+        .catch(function (err) {
+          if (err instanceof TypeError) {
+            setQuickAddStatus('Could not reach the server. Please try again.', true);
+          } else {
+            setQuickAddStatus(err && err.message ? err.message : 'Quick add failed.', true);
+          }
+        })
+        .finally(function () {
+          setQuickAddBusy(false);
+        });
+    });
+
+    // Allow pressing Enter in the quick-add input
+    quickAddInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        quickAddBtn.click();
+      }
+    });
 
     // Set default date to today (local timezone)
     dateInput.value = todayISO();

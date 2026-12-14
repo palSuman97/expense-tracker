@@ -9,3 +9,10 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      chat:
+        options:
+          model: gemini-3.5-flash-lite

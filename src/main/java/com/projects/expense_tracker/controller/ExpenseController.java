@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.projects.expense_tracker.dto.CreateExpenseRequest;
 import com.projects.expense_tracker.dto.ExpenseDto;
+import com.projects.expense_tracker.dto.QuickAddRequest;
 import com.projects.expense_tracker.service.ExpenseService;
+import com.projects.expense_tracker.service.QuickAddService;
 
 /**
  * REST controller for expense endpoints (Requirements 1.1, 2.2, 3.3, 6.1, 6.2).
@@ -26,9 +28,11 @@ import com.projects.expense_tracker.service.ExpenseService;
 public class ExpenseController {
 
     private final ExpenseService service;
+    private final QuickAddService quickAddService;
 
-    public ExpenseController(ExpenseService service) {
+    public ExpenseController(ExpenseService service, QuickAddService quickAddService) {
         this.service = service;
+        this.quickAddService = quickAddService;
     }
 
     /**
@@ -52,5 +56,16 @@ public class ExpenseController {
             expenses = service.findAll();
         }
         return ResponseEntity.ok(expenses);
+    }
+
+    /**
+     * Natural-language quick-add: parses the free-text description with Spring AI
+     * (Gemini via OpenAI-compatible API), extracts structured fields, and saves
+     * the expense. Returns 201 with the created ExpenseDto.
+     */
+    @PostMapping("/quick-add")
+    public ResponseEntity<ExpenseDto> quickAdd(@Valid @RequestBody QuickAddRequest request) {
+        ExpenseDto dto = quickAddService.quickAdd(request.text());
+        return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
 }
